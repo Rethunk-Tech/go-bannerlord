@@ -25,21 +25,24 @@ func open(t *testing.T, name string) *os.File {
 	return f
 }
 
+var versionCases = []struct {
+	a, b string
+	want int
+}{
+	{"v1.2.3.0", "v1.2.3", 0},
+	{"v1.2.3", "v1.2.4", -1},
+	{"v1.10.0", "v1.9.9", 1},
+	{"e1.0.0", "v1.0.0", -1},
+	{"v1.2.*", "v1.2.0", 0},
+	{"v1.2.0.1", "v1.2.*", 1},
+	{"v1.2147483647.0", "v1.2147483646.0", 1},
+}
+
+var badVersions = []string{"", "v", "1.2.3", "x1.2.3", "v1.2", "v1.*", "v1.2.3.4.5", "v-1", "v1..2", "v1.99999999999", "v1.-0.3", "v-0.1.2"}
+
 func TestVersionCompare(t *testing.T) {
 	t.Parallel()
-	cases := []struct {
-		a, b string
-		want int
-	}{
-		{"v1.2.3.0", "v1.2.3", 0},
-		{"v1.2.3", "v1.2.4", -1},
-		{"v1.10.0", "v1.9.9", 1},
-		{"e1.0.0", "v1.0.0", -1},
-		{"v1.2.*", "v1.2.0", 0},
-		{"v1.2.0.1", "v1.2.*", 1},
-		{"v1.2147483647.0", "v1.2147483646.0", 1},
-	}
-	for _, c := range cases {
+	for _, c := range versionCases {
 		a, err := bannerlord.ParseVersion(c.a)
 		if err != nil {
 			t.Fatal(err)
@@ -52,7 +55,7 @@ func TestVersionCompare(t *testing.T) {
 			t.Errorf("%s vs %s = %d, want %d", c.a, c.b, got, c.want)
 		}
 	}
-	for _, bad := range []string{"", "v", "1.2.3", "x1.2.3", "v1.2", "v1.*", "v1.2.3.4.5", "v-1", "v1..2", "v1.99999999999", "v1.-0.3", "v-0.1.2"} {
+	for _, bad := range badVersions {
 		if _, err := bannerlord.ParseVersion(bad); err == nil {
 			t.Errorf("ParseVersion(%q) accepted", bad)
 		}

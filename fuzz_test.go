@@ -30,16 +30,14 @@ func seedXML(f *testing.F, pattern string) {
 }
 
 func FuzzParseVersion(f *testing.F) {
-	for _, s := range []string{
-		"",
-		"v1.2.3.0",
-		"e1.0.0",
-		"v1.2.*",
-		"a0.0.0",
-		"b1.2.3.4",
-		"d9.9.9",
-		"v1.2.3",
-	} {
+	f.Add("a0.0.0")
+	f.Add("b1.2.3.4")
+	f.Add("d9.9.9")
+	for _, c := range versionCases {
+		f.Add(c.a)
+		f.Add(c.b)
+	}
+	for _, s := range badVersions {
 		f.Add(s)
 	}
 
