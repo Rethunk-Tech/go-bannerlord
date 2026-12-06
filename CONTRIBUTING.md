@@ -19,8 +19,7 @@ enforces, which has no local counterpart.
 ## Exports
 
 The module has one consumer. A new export needs a call site there, not a use for it here.
-Tests are in the same package and exercise unexported code directly, so they are not a reason to
-export anything.
+Most tests are in the external `bannerlord_test` package; they are not a reason to export anything.
 
 ## Dependencies
 
