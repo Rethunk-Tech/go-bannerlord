@@ -6,8 +6,7 @@ own: callers pass an `io.Reader` and write the bytes themselves.
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH. The `windows-latest` test job is the only place
+`gate` is the command. The `windows-latest` test job is the only place
 Windows-only behaviour runs.
 No code is OS-specific; the Windows job runs the same tests.
 
