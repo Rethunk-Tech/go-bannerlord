@@ -6,6 +6,8 @@ Notable changes to `go-bannerlord`. The format follows
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-15
+
 ### Changed
 
 - Go module, CI pin and gate updates; no API change.
