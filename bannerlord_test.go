@@ -17,7 +17,7 @@ import (
 
 func open(t *testing.T, name string) *os.File {
 	t.Helper()
-	f, err := os.Open("testdata/" + name) //nolint:gosec // name is a constant fixture in this file
+	f, err := os.Open("testdata/" + name)
 	if err != nil {
 		t.Fatal(err)
 	}

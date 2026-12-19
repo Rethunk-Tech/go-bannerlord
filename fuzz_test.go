@@ -20,7 +20,7 @@ func seedXML(f *testing.F, pattern string) {
 	}
 
 	for _, name := range files {
-		b, err := os.ReadFile(name) //nolint:gosec // seeds come from this repo's testdata glob
+		b, err := os.ReadFile(name)
 		if err != nil {
 			f.Fatal(err)
 		}
@@ -116,7 +116,7 @@ func FuzzSort(f *testing.F) {
 	var docs [][]byte
 
 	for _, name := range files {
-		b, err := os.ReadFile(name) //nolint:gosec // seeds come from this repo's testdata glob
+		b, err := os.ReadFile(name)
 		if err != nil {
 			f.Fatal(err)
 		}
